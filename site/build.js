@@ -1,13 +1,14 @@
 'use strict';
 
-// Собирает сайт в один самодостаточный файл dist/index.html: фотографии и шрифты встраиваются внутрь.
+// Собирает сайт в один самодостаточный файл docs/index.html: фотографии и шрифты встраиваются внутрь.
+// Папка docs выбрана потому, что GitHub Pages умеет отдавать сайт только из корня ветки или из docs.
 // Нужен для хостингов, где можно разместить только одну HTML-страницу. Исходный index.html не меняется.
 // Без сервера свечи и голоса работают только на экране посетителя (общий счёт требует server.js).
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const root = __dirname;
-const outDir = path.join(root, '..', 'dist');
+const outDir = path.join(root, '..', 'docs');
 // Современный браузер в User-Agent — иначе Google Fonts отдаёт старые форматы вместо woff2.
 const browserUA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const keepSubsets = new Set(['cyrillic', 'latin']); // белорусская «ў» входит в cyrillic
